@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Kinetic Studio // Physics & ASMR</title>
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Pre-Stream Creator Setup Panel (Hides completely on Start) -->
+  <div id="start-overlay">
+    <div class="creator-card">
+      <div class="studio-pill">STREAM SETUP • 60 FPS</div>
+      <h1>KINETIC STUDIO</h1>
+      <p class="sub">Customize teams & press objects before going live</p>
+
+      <!-- Team Name & Color Customizer -->
+      <div class="setup-section">
+        <label class="sec-label">TEAM NAMES & COLORS (MODES 2 & 3)</label>
+        <div class="team-grid">
+          <div class="team-row">
+            <input type="color" id="team-color-0" value="#38bdf8" />
+            <input type="text" id="team-name-0" value="AQUA" maxlength="10" placeholder="Team 1" />
+          </div>
+          <div class="team-row">
+            <input type="color" id="team-color-1" value="#fb7185" />
+            <input type="text" id="team-name-1" value="RUBY" maxlength="10" placeholder="Team 2" />
+          </div>
+          <div class="team-row">
+            <input type="color" id="team-color-2" value="#fbbf24" />
+            <input type="text" id="team-name-2" value="GOLD" maxlength="10" placeholder="Team 3" />
+          </div>
+          <div class="team-row">
+            <input type="color" id="team-color-3" value="#34d399" />
+            <input type="text" id="team-name-3" value="EMERALD" maxlength="10" placeholder="Team 4" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Custom 20 Objects Uploader for Hydraulic Press -->
+      <div class="setup-section">
+        <label class="sec-label">HYDRAULIC PRESS OBJECTS (UP TO 20 IMAGES)</label>
+        <label for="press-upload" class="upload-box">
+          <span>+ Select Images (PNG / JPG / WEBP)</span>
+          <small id="upload-count">0 / 20 Objects Loaded (Default shapes active)</small>
+        </label>
+        <input type="file" id="press-upload" accept="image/*" multiple hidden />
+      </div>
+
+      <button id="init-btn">Start Clean Broadcast</button>
+    </div>
+  </div>
+
+  <!-- Main Vertical 9:16 Broadcast Frame -->
+  <div id="broadcast-frame">
+    <header class="hud-top">
+      <div class="live-badge">
+        <span class="rec-dot"></span> LIVE
+      </div>
+      <div class="experiment-title" id="mode-title">GRAVITY RINGS</div>
+      <div class="round-counter">#<span id="round-num">01</span></div>
+    </header>
+
+    <div class="analytics-card">
+      <div class="bar-labels">
+        <span id="left-stat">CLEARED: 0/9</span>
+        <span id="center-stat">BEST: 12</span>
+        <span id="right-stat">ENERGY: 40%</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="prob-fill" style="width: 20%;"></div>
+      </div>
+    </div>
+
+    <div class="canvas-wrapper">
+      <canvas id="sim-canvas"></canvas>
+      <div id="event-banner" class="hidden">SLOW MOTION</div>
+    </div>
+
+    <footer class="hud-bottom">
+      <div class="status-pill">
+        <span class="status-dot"></span>
+        <span id="ai-log">Simulation active • 60 FPS</span>
+      </div>
+      <canvas id="audio-wave"></canvas>
+    </footer>
+  </div>
+
+  <div id="ticker-text" style="display:none;"></div>
+
+  <script type="module" src="audio.js"></script>
+  <script type="module" src="main.js"></script>
+</body>
+</html>
